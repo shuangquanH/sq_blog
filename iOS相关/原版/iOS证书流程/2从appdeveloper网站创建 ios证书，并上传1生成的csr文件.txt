@@ -1,0 +1,1 @@
+从appdeveloper网站创建 ios证书，并上传1生成的csr文件

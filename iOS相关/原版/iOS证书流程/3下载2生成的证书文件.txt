@@ -1,0 +1,1 @@
+下载2生成的证书文件：ios_distribution.cer

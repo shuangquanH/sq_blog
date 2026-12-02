@@ -1,0 +1,1 @@
+在appledeveloper网站，点击Profiles，生成描述性文件(选择证书时，选择你3创建的证书)：profile.mobileprovision

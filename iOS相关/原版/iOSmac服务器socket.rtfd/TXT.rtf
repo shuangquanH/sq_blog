@@ -1,0 +1,345 @@
+{\rtf1\ansi\ansicpg936\cocoartf2577
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset134 PingFangSC-Regular;\f1\fnil\fcharset0 Menlo-Regular;\f2\fnil\fcharset0 Menlo-Bold;
+\f3\fnil\fcharset134 PingFangSC-Semibold;\f4\fswiss\fcharset0 Helvetica;\f5\fnil\fcharset0 HelveticaNeue;
+\f6\fnil\fcharset134 STSong;}
+{\colortbl;\red255\green255\blue255;\red59\green59\blue59;\red255\green255\blue255;\red100\green56\blue32;
+\red255\green255\blue255;\red196\green26\blue22;\red0\green0\blue0;\red93\green108\blue121;\red155\green35\blue147;
+\red28\green70\blue74;\red11\green79\blue121;\red15\green104\blue160;\red50\green109\blue116;\red108\green54\blue169;
+\red28\green0\blue207;\red57\green0\blue160;\red60\green60\blue60;\red15\green15\blue15;\red244\green244\blue244;
+\red6\green73\blue255;\red103\green103\blue103;\red77\green77\blue77;}
+{\*\expandedcolortbl;;\cssrgb\c29804\c29804\c29804;\cssrgb\c100000\c100000\c100000;\csgenericrgb\c39147\c22031\c12446;
+\csgenericrgb\c100000\c100000\c100000;\csgenericrgb\c77000\c10200\c8600;\csgenericrgb\c0\c0\c0\c85000;\csgenericrgb\c36526\c42188\c47515;\csgenericrgb\c60759\c13753\c57628;
+\csgenericrgb\c10981\c27276\c28869;\csgenericrgb\c4314\c30980\c47451;\csgenericrgb\c5882\c40784\c62745;\csgenericrgb\c19418\c42935\c45455;\csgenericrgb\c42190\c21278\c66379;
+\csgenericrgb\c11000\c0\c81000;\csgenericrgb\c22454\c0\c62803;\cssrgb\c30196\c30196\c30196;\cssrgb\c7059\c7059\c7059;\cssrgb\c96471\c96471\c96471;
+\cssrgb\c0\c40000\c100000;\csgray\c47953;\csgray\c37475;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww25140\viewh15600\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\
+\'d2\'bb\'a3\'ba\'d3\'a6\'d3\'c3\'bf\'aa\'b7\'a2\
+1.open xcode\'a3\'accreate a new xcode project\'a3\'acmacOS->app\'a3\'ac\'ca\'e4\'c8\'eb\'a3\'baproduct name\'a3\'ac\'ce\'aa\'c4\'e3\'b9\'a4\'b3\'cc\'c3\'fb\'b3\'c6\
+\
+2.\'cf\'c2\'d4\'d8CocoaHTTPServer\'a3\'ac\'bf\'c9\'d2\'d4\'b5\'bd\'c2\'eb\'d4\'c6\'c9\'cf\'cf\'c2\'d4\'d8\'a3\'ac\'b8\'f9\'be\'ddSamples\'ce\'c4\'bc\'fe\'bc\'d0\'c0\'ef\'b2\'e9\'bf\'b4\'c4\'e3\'d0\'e8\'d2\'aa\'b4\'b4\'bd\'a8\'b7\'fe\'ce\'f1\'b5\'c4demo\
+\
+3.\'d5\'e2\'d2\'bb\'d2\'d4\'c6\'d5\'cd\'a8websocket\'b7\'fe\'ce\'f1\'ce\'aa\'c0\'fd\'b4\'b4\'bd\'a8\'d3\'a6\'d3\'c3\
+\
+4.\'b7\'d6\'b1\'f0\'b5\'bc\'c8\'ebTCP\'a1\'a2HTTP\'a1\'a2Services\'a1\'a2Logging\'cb\'c4\'b8\'f6\'ce\'c4\'bc\'fe\'bc\'d0\'b5\'bd\'cf\'ee\'c4\'bf\'a3\'ac
+\f1\fs26 \cf4 \cb5 \kerning1\expnd0\expndtw0 #import \cf6 "WebSocketServices.h"(
+\f0 \'ce\'aa\'d7\'d4\'bc\'ba\'d0\'b4\'b5\'c4\'c0\'e0
+\f1 )\
+\
+
+\f0\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+5. 
+\f1\fs26 \cf6 \cb5 \kerning1\expnd0\expndtw0 WebSocketServices.h\
+
+\f0\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\
+\pard\tx642\pardeftab642\pardirnatural\partightenfactor0
+
+\f1\fs26 \cf4 \cb5 \kerning1\expnd0\expndtw0 #import \cf6 "WebSocketServices.h"\cf7 \
+\cf4 #import \cf6 "HTTPServer.h"\cf7 \
+\cf4 #import \cf6 "MyHTTPConnection.h"\cf7 \
+\cf4 #import \cf6 "DDLog.h"\cf7 \
+\cf4 #import \cf6 "DDTTYLogger.h"\cf7 \
+\cf4 #import \cf6 "HTTPServer.h"\cf8 //
+\f0 \'b1\'be\'b5\'d8\'b7\'fe\'ce\'f1\'c6\'f7
+\f1 \cf7 \
+\
+
+\f2\b \cf9 static
+\f1\b0 \cf7  \cf10 HTTPServer\cf7  *_httpserver;\
+\
+
+\f2\b \cf9 BOOL
+\f1\b0 \cf7  _startServer;\
+\
+
+\f2\b \cf9 @implementation
+\f1\b0 \cf7  \cf11 WebSocketServices\cf7 \
+\
+\
+\cf8 //
+\f0 \'bf\'aa\'c6\'f4\'b1\'be\'b5\'d8\'b7\'fe\'ce\'f1\'c6\'f7
+\f1 \cf7 \
++ (
+\f2\b \cf9 void
+\f1\b0 \cf7 )\cf12 startWebSocketServices\cf7  \{\
+    \cf13 _httpserver\cf7 =[[\cf10 HTTPServer\cf7  \cf14 alloc\cf7 ]\cf14 init\cf7 ];\
+    [\cf13 _httpserver\cf7  \cf13 setType\cf7 :\cf6 @"_http._tcp."\cf7 ];\
+    [\cf13 _httpserver\cf7  \cf13 setPort\cf7 :\cf15 51531\cf7 ];\
+    [\cf13 _httpserver\cf7  \cf13 setConnectionClass\cf7 :[\cf10 MyHTTPConnection\cf7  \cf14 class\cf7 ]];\
+    \
+	//
+\f0 \'d5\'e2\'b8\'f6\'ce\'bb\'d6\'c3\'bf\'c9\'d2\'d4\'b7\'c5\'d6\'c3
+\f1 html
+\f0 \'a1\'a2
+\f1 js
+\f0 \'a1\'a2\'cd\'bc\'c6\'ac\'b5\'c8\'ce\'c4\'bc\'fe\'a3\'ac\'c7\'b0\'b6\'cb\'bf\'c9\'d2\'d4\'cd\'a8\'b9\'fd
+\f1 ip
+\f0 \'b5\'d8\'d6\'b7
+\f1 +
+\f0 \'b6\'cb\'bf\'da\'b7\'c3\'ce\'ca\'d5\'e2\'b8\'f6\'cd\'f8\'d2\'b3
+\f1 \
+    \cf16 NSString\cf7  *webPath = [[[\cf16 NSBundle\cf7  \cf14 mainBundle\cf7 ] \cf14 resourcePath\cf7 ] \cf14 stringByAppendingPathComponent\cf7 :\cf6 @""\cf7 ];\
+    \
+    \cf16 NSFileManager\cf7  *fileManager = [[\cf16 NSFileManager\cf7  \cf14 alloc\cf7 ] \cf14 init\cf7 ];\
+    \
+    
+\f2\b \cf9 if
+\f1\b0 \cf7  (![fileManager \cf14 fileExistsAtPath\cf7 :webPath])\{\
+        \cf14 NSLog\cf7 (\cf6 @"File path error!"\cf7 );\
+    \}
+\f2\b \cf9 else
+\f1\b0 \cf7 \{\
+        [\cf13 _httpserver\cf7  \cf13 setDocumentRoot\cf7 :webPath];\
+        \cf14 NSLog\cf7 (\cf6 @"
+\f0 \'b7\'fe\'ce\'f1\'c6\'f7\'c2\'b7\'be\'b6\'a3\'ba
+\f1 %@"\cf7 , webPath);\
+        \cf13 _startServer\cf7  = [
+\f2\b \cf9 self
+\f1\b0 \cf7  \cf13 startServer\cf7 ];\
+    \}\
+\}\
+\
+\
+\
+\cf8 //
+\f0 \'c6\'f4\'b6\'af\'b7\'fe\'ce\'f1
+\f1 \cf7 \
++ (
+\f2\b \cf9 BOOL
+\f1\b0 \cf7 )\cf12 startServer\cf7 \{\
+    
+\f2\b \cf9 BOOL
+\f1\b0 \cf7  ret = 
+\f2\b \cf9 NO
+\f1\b0 \cf7 ;\
+    \cf16 NSError\cf7  *error = 
+\f2\b \cf9 nil
+\f1\b0 \cf7 ;\
+    
+\f2\b \cf9 if
+\f1\b0 \cf7 ( [\cf13 _httpserver\cf7  \cf13 start\cf7 :&error])\{\
+        \cf14 NSLog\cf7 (\cf6 @"HTTP
+\f0 \'b7\'fe\'ce\'f1\'c6\'f7\'c6\'f4\'b6\'af\'b3\'c9\'b9\'a6\'b6\'cb\'bf\'da\'ba\'c5\'ce\'aa\'a3\'ba
+\f1  %hu"\cf7 , [_httpserver \cf13 listeningPort\cf7 ]);\
+        ret = 
+\f2\b \cf9 YES
+\f1\b0 \cf7 ;\
+    \}
+\f2\b \cf9 else
+\f1\b0 \cf7 \{\
+        \cf14 NSLog\cf7 (\cf6 @"
+\f0 \'c6\'f4\'b6\'af
+\f1 HTTP
+\f0 \'b7\'fe\'ce\'f1\'c6\'f7\'b3\'f6\'b4\'ed
+\f1 : %@"\cf7 , error);\
+    \}\
+    
+\f2\b \cf9 return
+\f1\b0 \cf7  ret;\
+\}\
+\
+\
+\cf8 //
+\f0 \'cd\'a3\'d6\'b9\'b7\'fe\'ce\'f1
+\f1 \cf7 \
++ (
+\f2\b \cf9 void
+\f1\b0 \cf7 )\cf12 endWebSocketServices\cf7  \{\
+    
+\f2\b \cf9 if
+\f1\b0 \cf7  (\cf13 _httpserver\cf7  != 
+\f2\b \cf9 nil
+\f1\b0 \cf7 )\{\
+        [\cf13 _httpserver\cf7  \cf13 stop\cf7 ];\
+        \cf13 _startServer\cf7  = 
+\f2\b \cf9 NO
+\f1\b0 \cf7 ;\
+    \}\
+\}\
+\
+\
+\
+\cf8 //
+\f0 \'b7\'c3\'ce\'ca\'b1\'be\'b5\'d8\'b7\'fe\'ce\'f1\'c6\'f7
+\f1 \cf7 \
+- (
+\f2\b \cf9 BOOL
+\f1\b0 \cf7 )\cf12 loadLocalHttpServer\cf7 \{\
+    \cf16 NSString\cf7  *port = \cf6 @"51531"\cf7 ;\
+    
+\f2\b \cf9 if
+\f1\b0 \cf7  (port == 
+\f2\b \cf9 nil
+\f1\b0 \cf7 ) \{\
+        
+\f2\b \cf9 return
+\f1\b0 \cf7  
+\f2\b \cf9 NO
+\f1\b0 \cf7 ;\
+    \}\
+    \cf16 NSString\cf7  *str = [\cf16 NSString\cf7  \cf14 stringWithFormat\cf7 :\cf6 @"http://localhost:%@"\cf7 , port];\
+    \cf16 NSURL\cf7  *url = [\cf16 NSURL\cf7  \cf14 URLWithString\cf7 :str];\
+    \cf16 NSURLRequest\cf7  *request = [\cf16 NSURLRequest\cf7  \cf14 requestWithURL\cf7 :url];\
+    \cf14 NSLog\cf7 (\cf6 @"%@"\cf7 , request);\
+    
+\f2\b \cf9 return
+\f1\b0 \cf7  
+\f2\b \cf9 YES
+\f1\b0 \cf7 ;\
+\}\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\
+6.\'d4\'da\'d6\'f7viewcontroller\'d6\'d0\'b5\'f7\'d3\'c3\'b7\'bd\'b7\'a8\
+\pard\tx642\pardeftab642\pardirnatural\partightenfactor0
+
+\f1\fs26 \cf7 \cb5 \kerning1\expnd0\expndtw0 - (
+\f2\b \cf9 void
+\f1\b0 \cf7 )\cf12 viewDidLoad\cf7  \{\
+    [
+\f2\b \cf9 super
+\f1\b0 \cf7  \cf14 viewDidLoad\cf7 ];\
+    [
+\f2\b \cf9 self
+\f1\b0 \cf7  \cf13 setupSubViews\cf7 ];\
+    [\cf10 WebSocketServices\cf7  \cf13 startWebSocketServices\cf7 ];\
+\}\
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\
+7.\'bd\'ab.entitlements\'d6\'d0\'b5\'c4App Sandbox\'c9\'e8\'d6\'c3\'ce\'aaNO
+\f3\b \
+\
+8.Assets.xcassets\'c9\'e8\'d6\'c3app\'b5\'c4logo\
+\
+9.\'c9\'e8\'d6\'c3\'bc\'e6\'c8\'dd\'b0\'e6\'b1\'be\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f4\b0\fs24 \cf0 \cb1 \kerning1\expnd0\expndtw0 {{\NeXTGraphic 截屏2021-09-28 下午3.11.55.png \width15180 \height8500 \appleattachmentpadding0 \appleembedtype0 \appleaqc
+}�}\
+\
+\
+
+\f0\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\
+\pard\pardeftab720\partightenfactor0
+\cf2 \'d2\'bb\'a3\'ba\'b4\'f2\'b0\'fc\'b7\'a2\'b2\'bc\
+1.project -> archive -> copy app\'b5\'bc\'b3\'f6\'b5\'bd\'d7\'c0\'c3\'e6\
+\
+2.\'b4\'f2\'bf\'aa\'b4\'c5\'c5\'cc\'b9\'a4\'be\'df->\'ce\'c4\'bc\'fe->\'d0\'c2\'bd\'a8\'d3\'b3\'cf\'f1->\'bf\'d5\'b0\'d7\'d3\'b3\'cf\'f1\
+\pard\pardeftab720\partightenfactor0
+
+\fs32 \cf17 \'d1\'a1\'d4\'f1\'c9\'cf\'a3\'ac\'b4\'b4\'bd\'a8\'b5\'c4
+\f5 \AppleTypeServices\AppleTypeServicesF65539 .dmg
+\f0 \AppleTypeServices \'be\'b5\'cf\'f1\'b4\'f3\'d0\'a1\'a3\'ac\'d2\'aa\'b1\'c8\'b9\'a4\'b3\'cc\'ce\'c4\'bc\'fe\'b4\'f3\'d0\'a1\'c9\'d4\'ce\'a2\'b4\'f3\'d2\'bb\'d0\'a9\'a1\'a3\'b2\'bb\'c4\'dc\'b8\'d5\'ba\'c3\'a3\'ac\'d2\'f2\'ce\'aa\'bb\'b9\'d2\'aa\'b7\'c5\'c8\'eb\'c6\'e4\'cb\'fb\'ce\'c4\'bc\'fe\'a3\'ac\'cc\'ab\'b4\'f3\'d4\'f2\'bb\'e1\'ca\'b9\'d3\'c3\'bb\'a7\'cf\'c2\'d4\'d8\'c6\'f0\'c0\'b4\'c0\'cb\'b7\'d1\'cc\'ab\'b6\'e0\'b5\'c4\'c1\'f7\'c1\'bf\'a1\'a3
+\fs48 \cf2 \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f4\fs24 \cf0 \cb1 \kerning1\expnd0\expndtw0 {{\NeXTGraphic 截屏2021-09-28 下午3.22.35.png \width10480 \height10460 \appleattachmentpadding0 \appleembedtype0 \appleaqc
+}�}\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\
+\pard\pardeftab720\partightenfactor0
+\cf2 \
+3.\'b4\'f2\'bf\'aa\'d2\'d1\'be\'ad\'b5\'bc\'b3\'f6\'b5\'c4mac\'b3\'cc\'d0\'f2\'a3\'ac\'d3\'d2\'bc\'fc\'cf\'d4\'ca\'be\'b0\'fc\'c4\'da\'c8\'dd\'a3\'ac\'bd\'f8\'c8\'ebcontents\'a3\'acresources\'ce\'c4\'bc\'fe\'bc\'d0\'a3\'ac\'bf\'bd\'b1\'b4AppIcon.icns\'cd\'bc\'c6\'ac\'ce\'c4\'bc\'fe\'b5\'bd\'c9\'cf\'d2\'bb\'b2\'bd\'d0\'c2\'bd\'a8\'b4\'c5\'c5\'cc\'b5\'c4\'d3\'b3\'cf\'f1\'d6\'d0\'a3\'ac\'d7\'f7\'ce\'aaapp\'b5\'c4\'c6\'f4\'b6\'af\'cd\'bc\'b1\'ea\
+\
+4.\'d0\'c2\'bd\'a8\'d2\'bb\'d5\'c5\'b0\'b2\'d7\'b0\'b3\'cc\'d0\'f2\'b5\'c4\'b1\'b3\'be\'b0\'cd\'bc\'c6\'ac\'a3\'ac\'bf\'bd\'b1\'b4\'b5\'bd\'d0\'c2\'bd\'a8\'b4\'c5\'c5\'cc\'b5\'c4\'d3\'b3\'cf\'f1\'d6\'d0\'a3\'ac\'d7\'f7\'ce\'aa\'b0\'b2\'d7\'b0\'b3\'cc\'d0\'f2\'ca\'b1\'b5\'c4\'b1\'b3\'be\'b0\'cd\'bc\'c6\'ac\'bb\'f2\'d5\'df\'d2\'fd\'b5\'bc\'cd\'bc\'c6\'ac\
+\
+5.\'bd\'ab\'b4\'f2\'b0\'fc\'b5\'c4app\'b3\'cc\'d0\'f2\'ce\'c4\'bc\'fe\'bf\'bd\'b1\'b4\'b5\'bd\'b4\'c5\'c5\'cc\'d3\'b3\'cf\'f1\'d6\'d0\
+\
+6.\'bd\'ab
+\f1\fs28\fsmilli14400 \cf18 \cb19 Applications
+\f0\fs48 \cf2 \cb3 \'bf\'ec\'bd\'dd\'b7\'bd\'ca\'bd
+\fs28\fsmilli14400 \cf18 \cb19 \'b7\'c5\'b5\'bd\'d3\'b3\'cf\'f1\'d6\'d0\'a3\'ba
+\f1 \
+\pard\pardeftab720\partightenfactor0
+\cf20 \cb19 cd\cf18 \cb19  /Volumes/ERP\
+ln -s /Applications Applications\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs48 \cf2 \cb3 6.\'d2\'fe\'b2\'d8\'b2\'bb\'d0\'e8\'d2\'aa\'d5\'b9\'ca\'be\'b5\'c4\'ce\'c4\'bc\'fe\
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs28\fsmilli14400 \cf20 \cb19 cd\cf18  /Volumes/erp\
+chflags hidden AppIcon.icns\
+chflags hidden dmg.png 
+\f0\fs48 \cf2 \cb3 \
+\
+7.\'b5\'f7\'d5\'fb\'ce\'bb\'d6\'c3\'a3\'ac\'c9\'e8\'d6\'c3\'b1\'b3\'be\'b0\'cd\'bc\
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f4\fs24 \cf0 \cb1 \kerning1\expnd0\expndtw0 {{\NeXTGraphic 截屏2021-09-28 下午3.46.30.png \width18880 \height12300 \appleattachmentpadding0 \appleembedtype0 \appleaqc
+}�}\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\
+\pard\pardeftab720\partightenfactor0
+\cf2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs28\fsmilli14400 \cf18 \cb19 \
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs48 \cf2 \cb3 \
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+\f6 \
+\
+
+\fs72 \kerning1\expnd1\expndtw6
+												 \'bf\'ec\'c2\'f3ERP\
+
+\fs48 \
+\pard\pardeftab720\sl312\slmult1\partightenfactor0
+
+\fs44 \cf21    										 \'b5\'e7\'c9\'ccERP\'d0\'d0\'d2\'b5\'d7\'a8\'bc\'d2 - 400022393\expnd0\expndtw0\kerning0
+2\cf2 \
+\
+
+\fs48 \
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\fs24 \cf0 \cb1 \kerning1\expnd0\expndtw0 												                                        {{\NeXTGraphic 截屏2021-09-28 下午3.38.23.png \width1940 \height1100 \appleattachmentpadding0 \appleembedtype0 \appleaqc
+}�}
+\fs48 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\
+\pard\pardeftab720\partightenfactor0
+\cf2 \
+\
+\
+
+\fs40 \cf22 \kerning1\expnd1\expndtw5
+							\'cd\'cf\'b6\'af\'bf\'ec\'c2\'f3erp\'d3\'ef\'d2\'f4\'b2\'a5\'b1\'a8\'b5\'bd\'d3\'d2\'b2\'e0\'b5\'c4Applications\'ce\'c4\'bc\'fe\'bc\'d0\'bc\'b4\'bf\'c9\'cd\'ea\'b3\'c9\'b0\'b2\expnd0\expndtw0\kerning0
+\'d7\'b0
+\fs48 \cf2 \
+\
+\
+\
+\
+\
+
+\f0 \
+\
+\
+\
+\
+}
